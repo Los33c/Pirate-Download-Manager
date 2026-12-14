@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Transmite descărcările din browser către Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Se verifică aplicația…"
+  },
+  "capture": {
+    "message": "Preia descărcările"
+  },
+  "open": {
+    "message": "Deschide aplicația"
+  },
+  "options": {
+    "message": "Opțiuni"
+  },
+  "connected": {
+    "message": "Conectat la aplicație (versiunea $1)."
+  },
+  "missing": {
+    "message": "Aplicația nu a fost găsită. Instalați mai întâi Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "Aplicația nu a răspuns: $1."
+  },
+  "unknownError": {
+    "message": "eroare necunoscută"
+  },
+  "timeout": {
+    "message": "Niciun răspuns de la aplicație"
+  },
+  "menu": {
+    "message": "Descarcă cu Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Netrimis: $1"
+  }
+}

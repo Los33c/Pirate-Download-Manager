@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Passa les baixades del navegador a Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Comprovant l'aplicació…"
+  },
+  "capture": {
+    "message": "Captura les baixades"
+  },
+  "open": {
+    "message": "Obre l'aplicació"
+  },
+  "options": {
+    "message": "Opcions"
+  },
+  "connected": {
+    "message": "Connectat a l'aplicació (versió $1)."
+  },
+  "missing": {
+    "message": "No s'ha trobat l'aplicació. Instal·leu primer Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "L'aplicació no ha respost: $1."
+  },
+  "unknownError": {
+    "message": "error desconegut"
+  },
+  "timeout": {
+    "message": "Cap resposta de l'aplicació"
+  },
+  "menu": {
+    "message": "Baixa amb Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "No enviat: $1"
+  }
+}

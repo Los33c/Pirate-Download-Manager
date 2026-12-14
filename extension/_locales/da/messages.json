@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Sender downloads fra browseren videre til Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Kontrollerer appen…"
+  },
+  "capture": {
+    "message": "Opfang downloads"
+  },
+  "open": {
+    "message": "Åbn app"
+  },
+  "options": {
+    "message": "Indstillinger"
+  },
+  "connected": {
+    "message": "Forbundet til appen (version $1)."
+  },
+  "missing": {
+    "message": "Appen blev ikke fundet. Installer Pirate Download Manager først."
+  },
+  "noAnswer": {
+    "message": "Appen svarede ikke: $1."
+  },
+  "unknownError": {
+    "message": "ukendt fejl"
+  },
+  "timeout": {
+    "message": "Intet svar fra appen"
+  },
+  "menu": {
+    "message": "Download med Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Ikke sendt: $1"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "將瀏覽器中的下載交給 Pirate Download Manager。"
+  },
+  "checking": {
+    "message": "正在檢查應用程式..."
+  },
+  "capture": {
+    "message": "擷取下載"
+  },
+  "open": {
+    "message": "開啟應用程式"
+  },
+  "options": {
+    "message": "選項"
+  },
+  "connected": {
+    "message": "已連線到應用程式 (版本 $1)。"
+  },
+  "missing": {
+    "message": "找不到應用程式。請先安裝 Pirate Download Manager。"
+  },
+  "noAnswer": {
+    "message": "應用程式沒有回應：$1。"
+  },
+  "unknownError": {
+    "message": "未知的錯誤"
+  },
+  "timeout": {
+    "message": "應用程式沒有回應"
+  },
+  "menu": {
+    "message": "使用 Pirate Download Manager 下載"
+  },
+  "notSent": {
+    "message": "未傳送：$1"
+  }
+}

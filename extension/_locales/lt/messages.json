@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Perduoda atsisiuntimus iš naršyklės į Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Tikrinama programa…"
+  },
+  "capture": {
+    "message": "Perimti atsisiuntimus"
+  },
+  "open": {
+    "message": "Atidaryti programą"
+  },
+  "options": {
+    "message": "Parinktys"
+  },
+  "connected": {
+    "message": "Prisijungta prie programos (versija $1)."
+  },
+  "missing": {
+    "message": "Programa nerasta. Pirmiausia įdiekite Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "Programa neatsakė: $1."
+  },
+  "unknownError": {
+    "message": "nežinoma klaida"
+  },
+  "timeout": {
+    "message": "Programa neatsakė"
+  },
+  "menu": {
+    "message": "Atsisiųsti naudojant Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Neišsiųsta: $1"
+  }
+}

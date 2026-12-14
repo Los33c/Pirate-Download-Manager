@@ -1,0 +1,9 @@
+{
+  "name": "com.piratedm.host",
+  "description": "Pirate Download Manager browser connector",
+  "path": "PirateDM.Host.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://hfpfophagphjmnjdnmogiamapeoepmmb/"
+  ]
+}

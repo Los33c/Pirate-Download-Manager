@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Предаје преузимања из прегледача програму Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Провера апликације…"
+  },
+  "capture": {
+    "message": "Хватај преузимања"
+  },
+  "open": {
+    "message": "Отвори апликацију"
+  },
+  "options": {
+    "message": "Опције"
+  },
+  "connected": {
+    "message": "Повезано са апликацијом (верзија $1)."
+  },
+  "missing": {
+    "message": "Апликација није пронађена. Прво инсталирајте Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "Апликација није одговорила: $1."
+  },
+  "unknownError": {
+    "message": "непозната грешка"
+  },
+  "timeout": {
+    "message": "Нема одговора од апликације"
+  },
+  "menu": {
+    "message": "Преузми помоћу Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Није послато: $1"
+  }
+}

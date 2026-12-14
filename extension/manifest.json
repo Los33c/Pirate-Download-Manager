@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Pirate Download Manager",
+  "version": "1.0.5",
+  "description": "__MSG_description__",
+  "default_locale": "en",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA9OBHALJ0P8YrB0VVrmHRSy8dGG/sWShsGJH6kI02PydRirKt+Pn6xw9vICXuRK7kcdRcMv1rSYqNdykJd9Na2uA4pkmj9gLKFNfHYgmHKJ/I10NSF2+eqKNcYPHJoo7NzzjucGdG2gYFvDuVMzLb9dmfFy4RBp3gqnEwuUK0nyVsBSBrf+3h3CPn+PPOut+VkJG0vbxEip+lD1fmMKg2nDnMl9hicu2VQIkiHl2tKkNTZ91TPi/Q2uawgLmm6L0LNdToxk6kEeOQ1oF2a/6XbZv8iSj+52fS9q3lwvfn7LhHWB0bI9FwVpCzwXIvUGUfqGTy8/xzQ9PCXZDjV5yC+wIDAQAB",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "downloads",
+    "cookies",
+    "webRequest",
+    "contextMenus",
+    "nativeMessaging",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
+}

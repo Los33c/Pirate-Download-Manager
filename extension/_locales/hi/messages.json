@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "ब्राउज़र से डाउनलोड Pirate Download Manager को सौंपता है."
+  },
+  "checking": {
+    "message": "ऐप जाँची जा रही है…"
+  },
+  "capture": {
+    "message": "डाउनलोड कैप्चर करें"
+  },
+  "open": {
+    "message": "ऐप खोलें"
+  },
+  "options": {
+    "message": "विकल्प"
+  },
+  "connected": {
+    "message": "ऐप से कनेक्ट है (संस्करण $1)."
+  },
+  "missing": {
+    "message": "ऐप नहीं मिली. पहले Pirate Download Manager इंस्टॉल करें."
+  },
+  "noAnswer": {
+    "message": "ऐप ने उत्तर नहीं दिया: $1."
+  },
+  "unknownError": {
+    "message": "अज्ञात त्रुटि"
+  },
+  "timeout": {
+    "message": "ऐप से कोई उत्तर नहीं"
+  },
+  "menu": {
+    "message": "Pirate Download Manager से डाउनलोड करें"
+  },
+  "notSent": {
+    "message": "भेजा नहीं गया: $1"
+  }
+}

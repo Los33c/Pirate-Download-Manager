@@ -1,0 +1,8 @@
+:root { color-scheme: light dark; }
+body { width: 250px; margin: 0; padding: 12px; font: 13px/1.4 "Segoe UI", system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+#status { margin: 10px 0; color: light-dark(#555, #bbb); }
+#status.bad { color: light-dark(#b3261e, #ff9a8a); }
+label { display: flex; align-items: center; gap: 6px; }
+.buttons { display: flex; gap: 8px; margin-top: 12px; }
+button { flex: 1; padding: 5px 0; font: inherit; }

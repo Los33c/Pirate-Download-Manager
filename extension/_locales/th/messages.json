@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "ส่งการดาวน์โหลดจากเบราว์เซอร์ไปยัง Pirate Download Manager"
+  },
+  "checking": {
+    "message": "กำลังตรวจสอบแอป…"
+  },
+  "capture": {
+    "message": "จับการดาวน์โหลด"
+  },
+  "open": {
+    "message": "เปิดแอป"
+  },
+  "options": {
+    "message": "ตัวเลือก"
+  },
+  "connected": {
+    "message": "เชื่อมต่อกับแอปแล้ว (เวอร์ชัน $1)"
+  },
+  "missing": {
+    "message": "ไม่พบแอป ติดตั้ง Pirate Download Manager ก่อน"
+  },
+  "noAnswer": {
+    "message": "แอปไม่ตอบกลับ: $1"
+  },
+  "unknownError": {
+    "message": "ข้อผิดพลาดที่ไม่ทราบสาเหตุ"
+  },
+  "timeout": {
+    "message": "ไม่มีการตอบกลับจากแอป"
+  },
+  "menu": {
+    "message": "ดาวน์โหลดด้วย Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "ไม่ได้ส่ง: $1"
+  }
+}

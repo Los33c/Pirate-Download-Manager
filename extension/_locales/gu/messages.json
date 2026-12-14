@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "બ્રાઉઝરમાંથી ડાઉનલોડ Pirate Download Manager ને સોંપે છે."
+  },
+  "checking": {
+    "message": "ઍપ તપાસી રહ્યું છે…"
+  },
+  "capture": {
+    "message": "ડાઉનલોડ કૅપ્ચર કરો"
+  },
+  "open": {
+    "message": "ઍપ ખોલો"
+  },
+  "options": {
+    "message": "વિકલ્પો"
+  },
+  "connected": {
+    "message": "ઍપ સાથે કનેક્ટ છે (સંસ્કરણ $1)."
+  },
+  "missing": {
+    "message": "ઍપ મળી નથી. પહેલાં Pirate Download Manager ઇન્સ્ટૉલ કરો."
+  },
+  "noAnswer": {
+    "message": "ઍપે જવાબ આપ્યો નથી: $1."
+  },
+  "unknownError": {
+    "message": "અજ્ઞાત ભૂલ"
+  },
+  "timeout": {
+    "message": "ઍપ તરફથી કોઈ જવાબ નથી"
+  },
+  "menu": {
+    "message": "Pirate Download Manager સાથે ડાઉનલોડ કરો"
+  },
+  "notSent": {
+    "message": "મોકલ્યું નથી: $1"
+  }
+}

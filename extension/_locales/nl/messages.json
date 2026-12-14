@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Geeft downloads van de browser door aan Pirate Download Manager."
+  },
+  "checking": {
+    "message": "App controleren…"
+  },
+  "capture": {
+    "message": "Downloads onderscheppen"
+  },
+  "open": {
+    "message": "App openen"
+  },
+  "options": {
+    "message": "Opties"
+  },
+  "connected": {
+    "message": "Verbonden met de app (versie $1)."
+  },
+  "missing": {
+    "message": "De app is niet gevonden. Installeer eerst Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "De app heeft niet geantwoord: $1."
+  },
+  "unknownError": {
+    "message": "onbekende fout"
+  },
+  "timeout": {
+    "message": "Geen antwoord van de app"
+  },
+  "menu": {
+    "message": "Downloaden met Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Niet verzonden: $1"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "ब्राउझरमधील डाउनलोड Pirate Download Manager कडे सोपवतो."
+  },
+  "checking": {
+    "message": "ॲप तपासत आहे…"
+  },
+  "capture": {
+    "message": "डाउनलोड कॅप्चर करा"
+  },
+  "open": {
+    "message": "ॲप उघडा"
+  },
+  "options": {
+    "message": "पर्याय"
+  },
+  "connected": {
+    "message": "ॲपशी कनेक्ट आहे (आवृत्ती $1)."
+  },
+  "missing": {
+    "message": "ॲप सापडले नाही. आधी Pirate Download Manager इंस्टॉल करा."
+  },
+  "noAnswer": {
+    "message": "ॲपने उत्तर दिले नाही: $1."
+  },
+  "unknownError": {
+    "message": "अज्ञात त्रुटी"
+  },
+  "timeout": {
+    "message": "ॲपकडून उत्तर नाही"
+  },
+  "menu": {
+    "message": "Pirate Download Manager ने डाउनलोड करा"
+  },
+  "notSent": {
+    "message": "पाठवले नाही: $1"
+  }
+}

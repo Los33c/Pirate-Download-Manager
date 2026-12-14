@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "బ్రౌజర్ నుండి డౌన్‌లోడ్‌లను Pirate Download Manager కు అందిస్తుంది."
+  },
+  "checking": {
+    "message": "యాప్‌ను తనిఖీ చేస్తోంది…"
+  },
+  "capture": {
+    "message": "డౌన్‌లోడ్‌లను క్యాప్చర్ చేయి"
+  },
+  "open": {
+    "message": "యాప్‌ను తెరువు"
+  },
+  "options": {
+    "message": "ఎంపికలు"
+  },
+  "connected": {
+    "message": "యాప్‌కు కనెక్ట్ అయింది (వెర్షన్ $1)."
+  },
+  "missing": {
+    "message": "యాప్ కనుగొనబడలేదు. ముందుగా Pirate Download Manager ను ఇన్‌స్టాల్ చేయండి."
+  },
+  "noAnswer": {
+    "message": "యాప్ సమాధానం ఇవ్వలేదు: $1."
+  },
+  "unknownError": {
+    "message": "తెలియని లోపం"
+  },
+  "timeout": {
+    "message": "యాప్ నుండి సమాధానం లేదు"
+  },
+  "menu": {
+    "message": "Pirate Download Manager తో డౌన్‌లోడ్ చేయి"
+  },
+  "notSent": {
+    "message": "పంపబడలేదు: $1"
+  }
+}

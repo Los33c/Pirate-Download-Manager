@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Passa i download dal browser a Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Controllo dell'app in corso…"
+  },
+  "capture": {
+    "message": "Intercetta download"
+  },
+  "open": {
+    "message": "Apri app"
+  },
+  "options": {
+    "message": "Opzioni"
+  },
+  "connected": {
+    "message": "Connesso all'app (versione $1)."
+  },
+  "missing": {
+    "message": "App non trovata. Installa prima Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "L'app non ha risposto: $1."
+  },
+  "unknownError": {
+    "message": "errore sconosciuto"
+  },
+  "timeout": {
+    "message": "Nessuna risposta dall'app"
+  },
+  "menu": {
+    "message": "Scarica con Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Non inviato: $1"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Передаёт загрузки из браузера в Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Проверка приложения…"
+  },
+  "capture": {
+    "message": "Перехватывать загрузки"
+  },
+  "open": {
+    "message": "Открыть приложение"
+  },
+  "options": {
+    "message": "Параметры"
+  },
+  "connected": {
+    "message": "Подключено к приложению (версия $1)."
+  },
+  "missing": {
+    "message": "Приложение не найдено. Сначала установите Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "Приложение не ответило: $1."
+  },
+  "unknownError": {
+    "message": "неизвестная ошибка"
+  },
+  "timeout": {
+    "message": "Нет ответа от приложения"
+  },
+  "menu": {
+    "message": "Загрузить с помощью Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Не отправлено: $1"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "உலாவியிலிருந்து பதிவிறக்கங்களை Pirate Download Manager க்கு அனுப்புகிறது."
+  },
+  "checking": {
+    "message": "நிரலைச் சரிபார்க்கிறது…"
+  },
+  "capture": {
+    "message": "பதிவிறக்கங்களைப் பிடி"
+  },
+  "open": {
+    "message": "நிரலைத் திற"
+  },
+  "options": {
+    "message": "விருப்பங்கள்"
+  },
+  "connected": {
+    "message": "நிரலுடன் இணைக்கப்பட்டது (பதிப்பு $1)."
+  },
+  "missing": {
+    "message": "நிரல் கிடைக்கவில்லை. முதலில் Pirate Download Manager ஐ நிறுவவும்."
+  },
+  "noAnswer": {
+    "message": "நிரல் பதிலளிக்கவில்லை: $1."
+  },
+  "unknownError": {
+    "message": "அறியப்படாத பிழை"
+  },
+  "timeout": {
+    "message": "நிரலிடமிருந்து பதில் இல்லை"
+  },
+  "menu": {
+    "message": "Pirate Download Manager மூலம் பதிவிறக்கு"
+  },
+  "notSent": {
+    "message": "அனுப்பப்படவில்லை: $1"
+  }
+}

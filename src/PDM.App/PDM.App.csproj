@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>PDM.App</RootNamespace>
+    <AssemblyName>PirateDM</AssemblyName>
+    <AssemblyTitle>Pirate Download Manager</AssemblyTitle>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <!-- Profiling for the JIT costs about 4 MB and made no difference to download speed. -->
+    <TieredPGO>false</TieredPGO>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../PDM.Core/PDM.Core.csproj" />
+    <EmbeddedResource Include="app.ico" LogicalName="app.ico" />
+  </ItemGroup>
+</Project>

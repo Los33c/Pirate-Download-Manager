@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Transmet les téléchargements du navigateur à Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Vérification de l'application…"
+  },
+  "capture": {
+    "message": "Capturer les téléchargements"
+  },
+  "open": {
+    "message": "Ouvrir l'application"
+  },
+  "options": {
+    "message": "Options"
+  },
+  "connected": {
+    "message": "Connecté à l'application (version $1)."
+  },
+  "missing": {
+    "message": "L'application est introuvable. Installez d'abord Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "L'application n'a pas répondu : $1."
+  },
+  "unknownError": {
+    "message": "erreur inconnue"
+  },
+  "timeout": {
+    "message": "Aucune réponse de l'application"
+  },
+  "menu": {
+    "message": "Télécharger avec Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Non envoyé : $1"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Передає завантаження з браузера в Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Перевірка програми…"
+  },
+  "capture": {
+    "message": "Перехоплювати завантаження"
+  },
+  "open": {
+    "message": "Відкрити програму"
+  },
+  "options": {
+    "message": "Параметри"
+  },
+  "connected": {
+    "message": "Підключено до програми (версія $1)."
+  },
+  "missing": {
+    "message": "Програму не знайдено. Спочатку встановіть Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "Програма не відповіла: $1."
+  },
+  "unknownError": {
+    "message": "невідома помилка"
+  },
+  "timeout": {
+    "message": "Немає відповіді від програми"
+  },
+  "menu": {
+    "message": "Завантажити за допомогою Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Не надіслано: $1"
+  }
+}

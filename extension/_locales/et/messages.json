@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Annab allalaadimised brauserist üle rakendusele Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Rakenduse kontrollimine…"
+  },
+  "capture": {
+    "message": "Püüa allalaadimised kinni"
+  },
+  "open": {
+    "message": "Ava rakendus"
+  },
+  "options": {
+    "message": "Suvandid"
+  },
+  "connected": {
+    "message": "Ühendatud rakendusega (versioon $1)."
+  },
+  "missing": {
+    "message": "Rakendust ei leitud. Installige esmalt Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "Rakendus ei vastanud: $1."
+  },
+  "unknownError": {
+    "message": "tundmatu viga"
+  },
+  "timeout": {
+    "message": "Rakenduselt ei tulnud vastust"
+  },
+  "menu": {
+    "message": "Laadi alla rakendusega Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Saatmata: $1"
+  }
+}

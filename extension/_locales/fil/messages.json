@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Ipinapasa ang mga download mula sa browser papunta sa Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Sinusuri ang app…"
+  },
+  "capture": {
+    "message": "Kunin ang mga download"
+  },
+  "open": {
+    "message": "Buksan ang app"
+  },
+  "options": {
+    "message": "Mga opsyon"
+  },
+  "connected": {
+    "message": "Nakakonekta sa app (bersyon $1)."
+  },
+  "missing": {
+    "message": "Hindi nahanap ang app. I-install muna ang Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "Hindi sumagot ang app: $1."
+  },
+  "unknownError": {
+    "message": "hindi kilalang error"
+  },
+  "timeout": {
+    "message": "Walang sagot mula sa app"
+  },
+  "menu": {
+    "message": "I-download gamit ang Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Hindi naipadala: $1"
+  }
+}

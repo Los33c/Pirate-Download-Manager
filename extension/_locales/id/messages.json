@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Menyerahkan unduhan dari browser ke Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Memeriksa aplikasi…"
+  },
+  "capture": {
+    "message": "Tangkap unduhan"
+  },
+  "open": {
+    "message": "Buka aplikasi"
+  },
+  "options": {
+    "message": "Opsi"
+  },
+  "connected": {
+    "message": "Tersambung ke aplikasi (versi $1)."
+  },
+  "missing": {
+    "message": "Aplikasi tidak ditemukan. Pasang Pirate Download Manager terlebih dahulu."
+  },
+  "noAnswer": {
+    "message": "Aplikasi tidak merespons: $1."
+  },
+  "unknownError": {
+    "message": "kesalahan tidak dikenal"
+  },
+  "timeout": {
+    "message": "Tidak ada respons dari aplikasi"
+  },
+  "menu": {
+    "message": "Unduh dengan Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Tidak terkirim: $1"
+  }
+}

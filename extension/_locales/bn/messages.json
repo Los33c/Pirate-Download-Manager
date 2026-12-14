@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "ব্রাউজার থেকে ডাউনলোড Pirate Download Manager-এর হাতে তুলে দেয়।"
+  },
+  "checking": {
+    "message": "অ্যাপ পরীক্ষা করা হচ্ছে…"
+  },
+  "capture": {
+    "message": "ডাউনলোড ক্যাপচার করুন"
+  },
+  "open": {
+    "message": "অ্যাপ খুলুন"
+  },
+  "options": {
+    "message": "বিকল্প"
+  },
+  "connected": {
+    "message": "অ্যাপের সাথে সংযুক্ত (সংস্করণ $1)।"
+  },
+  "missing": {
+    "message": "অ্যাপ পাওয়া যায়নি। আগে Pirate Download Manager ইনস্টল করুন।"
+  },
+  "noAnswer": {
+    "message": "অ্যাপ সাড়া দেয়নি: $1।"
+  },
+  "unknownError": {
+    "message": "অজানা ত্রুটি"
+  },
+  "timeout": {
+    "message": "অ্যাপের কাছ থেকে সাড়া নেই"
+  },
+  "menu": {
+    "message": "Pirate Download Manager দিয়ে ডাউনলোড করুন"
+  },
+  "notSent": {
+    "message": "পাঠানো হয়নি: $1"
+  }
+}

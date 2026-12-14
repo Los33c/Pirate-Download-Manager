@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Menyerahkan muat turun daripada pelayar kepada Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Menyemak aplikasi…"
+  },
+  "capture": {
+    "message": "Tangkap muat turun"
+  },
+  "open": {
+    "message": "Buka aplikasi"
+  },
+  "options": {
+    "message": "Pilihan"
+  },
+  "connected": {
+    "message": "Disambungkan ke aplikasi (versi $1)."
+  },
+  "missing": {
+    "message": "Aplikasi tidak ditemui. Pasang Pirate Download Manager dahulu."
+  },
+  "noAnswer": {
+    "message": "Aplikasi tidak menjawab: $1."
+  },
+  "unknownError": {
+    "message": "ralat tidak diketahui"
+  },
+  "timeout": {
+    "message": "Tiada jawapan daripada aplikasi"
+  },
+  "menu": {
+    "message": "Muat turun dengan Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Tidak dihantar: $1"
+  }
+}

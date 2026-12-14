@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Hukabidhi vipakuliwa kutoka kivinjari hadi Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Inakagua programu…"
+  },
+  "capture": {
+    "message": "Nasa vipakuliwa"
+  },
+  "open": {
+    "message": "Fungua programu"
+  },
+  "options": {
+    "message": "Chaguo"
+  },
+  "connected": {
+    "message": "Imeunganishwa kwenye programu (toleo $1)."
+  },
+  "missing": {
+    "message": "Programu haikupatikana. Sakinisha Pirate Download Manager kwanza."
+  },
+  "noAnswer": {
+    "message": "Programu haikujibu: $1."
+  },
+  "unknownError": {
+    "message": "hitilafu isiyojulikana"
+  },
+  "timeout": {
+    "message": "Hakuna jibu kutoka kwa programu"
+  },
+  "menu": {
+    "message": "Pakua kwa Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Haikutumwa: $1"
+  }
+}

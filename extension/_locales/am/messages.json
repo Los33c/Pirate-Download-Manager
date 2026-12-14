@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "ውርዶችን ከአሳሹ ወደ Pirate Download Manager ያስተላልፋል።"
+  },
+  "checking": {
+    "message": "መተግበሪያውን በመፈተሽ ላይ…"
+  },
+  "capture": {
+    "message": "ውርዶችን ያዝ"
+  },
+  "open": {
+    "message": "መተግበሪያውን ክፈት"
+  },
+  "options": {
+    "message": "አማራጮች"
+  },
+  "connected": {
+    "message": "ከመተግበሪያው ጋር ተገናኝቷል (ስሪት $1)።"
+  },
+  "missing": {
+    "message": "መተግበሪያው አልተገኘም። መጀመሪያ Pirate Download Manager ን ይጫኑ።"
+  },
+  "noAnswer": {
+    "message": "መተግበሪያው አልመለሰም፦ $1።"
+  },
+  "unknownError": {
+    "message": "ያልታወቀ ስህተት"
+  },
+  "timeout": {
+    "message": "ከመተግበሪያው ምላሽ የለም"
+  },
+  "menu": {
+    "message": "በ Pirate Download Manager አውርድ"
+  },
+  "notSent": {
+    "message": "አልተላከም፦ $1"
+  }
+}

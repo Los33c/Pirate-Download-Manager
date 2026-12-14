@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "دانلودها را از مرورگر به Pirate Download Manager می‌سپارد."
+  },
+  "checking": {
+    "message": "در حال بررسی برنامه…"
+  },
+  "capture": {
+    "message": "دریافت دانلودها"
+  },
+  "open": {
+    "message": "باز کردن برنامه"
+  },
+  "options": {
+    "message": "گزینه‌ها"
+  },
+  "connected": {
+    "message": "به برنامه متصل شد (نسخهٔ $1)."
+  },
+  "missing": {
+    "message": "برنامه پیدا نشد. ابتدا Pirate Download Manager را نصب کنید."
+  },
+  "noAnswer": {
+    "message": "برنامه پاسخ نداد: $1."
+  },
+  "unknownError": {
+    "message": "خطای ناشناخته"
+  },
+  "timeout": {
+    "message": "پاسخی از برنامه نیامد"
+  },
+  "menu": {
+    "message": "دانلود با Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "ارسال نشد: $1"
+  }
+}

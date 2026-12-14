@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Chuyển các lượt tải từ trình duyệt sang Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Đang kiểm tra ứng dụng…"
+  },
+  "capture": {
+    "message": "Bắt tải xuống"
+  },
+  "open": {
+    "message": "Mở ứng dụng"
+  },
+  "options": {
+    "message": "Tùy chọn"
+  },
+  "connected": {
+    "message": "Đã kết nối với ứng dụng (phiên bản $1)."
+  },
+  "missing": {
+    "message": "Không tìm thấy ứng dụng. Hãy cài đặt Pirate Download Manager trước."
+  },
+  "noAnswer": {
+    "message": "Ứng dụng không phản hồi: $1."
+  },
+  "unknownError": {
+    "message": "lỗi không xác định"
+  },
+  "timeout": {
+    "message": "Ứng dụng không phản hồi"
+  },
+  "menu": {
+    "message": "Tải xuống bằng Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Chưa gửi: $1"
+  }
+}

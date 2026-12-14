@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Παραδίδει τις λήψεις από το πρόγραμμα περιήγησης στο Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Έλεγχος της εφαρμογής…"
+  },
+  "capture": {
+    "message": "Σύλληψη λήψεων"
+  },
+  "open": {
+    "message": "Άνοιγμα εφαρμογής"
+  },
+  "options": {
+    "message": "Επιλογές"
+  },
+  "connected": {
+    "message": "Συνδέθηκε με την εφαρμογή (έκδοση $1)."
+  },
+  "missing": {
+    "message": "Η εφαρμογή δεν βρέθηκε. Εγκαταστήστε πρώτα το Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "Η εφαρμογή δεν απάντησε: $1."
+  },
+  "unknownError": {
+    "message": "άγνωστο σφάλμα"
+  },
+  "timeout": {
+    "message": "Καμία απάντηση από την εφαρμογή"
+  },
+  "menu": {
+    "message": "Λήψη με το Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Δεν στάλθηκε: $1"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "ಬ್ರೌಸರ್‌ನಿಂದ ಡೌನ್‌ಲೋಡ್‌ಗಳನ್ನು Pirate Download Manager ಗೆ ಹಸ್ತಾಂತರಿಸುತ್ತದೆ."
+  },
+  "checking": {
+    "message": "ಅಪ್ಲಿಕೇಶನ್ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…"
+  },
+  "capture": {
+    "message": "ಡೌನ್‌ಲೋಡ್‌ಗಳನ್ನು ಸೆರೆಹಿಡಿಯಿರಿ"
+  },
+  "open": {
+    "message": "ಅಪ್ಲಿಕೇಶನ್ ತೆರೆಯಿರಿ"
+  },
+  "options": {
+    "message": "ಆಯ್ಕೆಗಳು"
+  },
+  "connected": {
+    "message": "ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಸಂಪರ್ಕಗೊಂಡಿದೆ (ಆವೃತ್ತಿ $1)."
+  },
+  "missing": {
+    "message": "ಅಪ್ಲಿಕೇಶನ್ ಕಂಡುಬಂದಿಲ್ಲ. ಮೊದಲು Pirate Download Manager ಅನ್ನು ಸ್ಥಾಪಿಸಿ."
+  },
+  "noAnswer": {
+    "message": "ಅಪ್ಲಿಕೇಶನ್ ಉತ್ತರಿಸಲಿಲ್ಲ: $1."
+  },
+  "unknownError": {
+    "message": "ಅಜ್ಞಾತ ದೋಷ"
+  },
+  "timeout": {
+    "message": "ಅಪ್ಲಿಕೇಶನ್‌ನಿಂದ ಉತ್ತರ ಬಂದಿಲ್ಲ"
+  },
+  "menu": {
+    "message": "Pirate Download Manager ನೊಂದಿಗೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
+  },
+  "notSent": {
+    "message": "ಕಳುಹಿಸಲಾಗಿಲ್ಲ: $1"
+  }
+}

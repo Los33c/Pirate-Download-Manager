@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Välittää lataukset selaimesta Pirate Download Managerille."
+  },
+  "checking": {
+    "message": "Tarkistetaan sovellusta…"
+  },
+  "capture": {
+    "message": "Sieppaa lataukset"
+  },
+  "open": {
+    "message": "Avaa sovellus"
+  },
+  "options": {
+    "message": "Asetukset"
+  },
+  "connected": {
+    "message": "Yhdistetty sovellukseen (versio $1)."
+  },
+  "missing": {
+    "message": "Sovellusta ei löytynyt. Asenna ensin Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "Sovellus ei vastannut: $1."
+  },
+  "unknownError": {
+    "message": "tuntematon virhe"
+  },
+  "timeout": {
+    "message": "Sovellus ei vastannut"
+  },
+  "menu": {
+    "message": "Lataa Pirate Download Managerilla"
+  },
+  "notSent": {
+    "message": "Ei lähetetty: $1"
+  }
+}

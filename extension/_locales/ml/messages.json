@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "ബ്രൗസറിൽ നിന്നുള്ള ഡൗൺലോഡുകൾ Pirate Download Manager ന് കൈമാറുന്നു."
+  },
+  "checking": {
+    "message": "ആപ്പ് പരിശോധിക്കുന്നു…"
+  },
+  "capture": {
+    "message": "ഡൗൺലോഡുകൾ പിടിച്ചെടുക്കുക"
+  },
+  "open": {
+    "message": "ആപ്പ് തുറക്കുക"
+  },
+  "options": {
+    "message": "ഓപ്‌ഷനുകൾ"
+  },
+  "connected": {
+    "message": "ആപ്പുമായി കണക്റ്റ് ചെയ്തു (പതിപ്പ് $1)."
+  },
+  "missing": {
+    "message": "ആപ്പ് കണ്ടെത്തിയില്ല. ആദ്യം Pirate Download Manager ഇൻസ്റ്റാൾ ചെയ്യുക."
+  },
+  "noAnswer": {
+    "message": "ആപ്പ് മറുപടി നൽകിയില്ല: $1."
+  },
+  "unknownError": {
+    "message": "അജ്ഞാത പിശക്"
+  },
+  "timeout": {
+    "message": "ആപ്പിൽ നിന്ന് മറുപടിയില്ല"
+  },
+  "menu": {
+    "message": "Pirate Download Manager ഉപയോഗിച്ച് ഡൗൺലോഡ് ചെയ്യുക"
+  },
+  "notSent": {
+    "message": "അയച്ചില്ല: $1"
+  }
+}

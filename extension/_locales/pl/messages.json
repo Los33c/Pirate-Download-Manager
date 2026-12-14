@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Przekazuje pobierania z przeglądarki do Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Sprawdzanie aplikacji…"
+  },
+  "capture": {
+    "message": "Przechwytuj pobierania"
+  },
+  "open": {
+    "message": "Otwórz aplikację"
+  },
+  "options": {
+    "message": "Opcje"
+  },
+  "connected": {
+    "message": "Połączono z aplikacją (wersja $1)."
+  },
+  "missing": {
+    "message": "Nie znaleziono aplikacji. Najpierw zainstaluj Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "Aplikacja nie odpowiedziała: $1."
+  },
+  "unknownError": {
+    "message": "nieznany błąd"
+  },
+  "timeout": {
+    "message": "Brak odpowiedzi z aplikacji"
+  },
+  "menu": {
+    "message": "Pobierz za pomocą Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Nie wysłano: $1"
+  }
+}

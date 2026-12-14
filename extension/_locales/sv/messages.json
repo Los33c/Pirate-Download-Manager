@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Överlämnar nedladdningar från webbläsaren till Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Kontrollerar appen…"
+  },
+  "capture": {
+    "message": "Fånga upp nedladdningar"
+  },
+  "open": {
+    "message": "Öppna appen"
+  },
+  "options": {
+    "message": "Alternativ"
+  },
+  "connected": {
+    "message": "Ansluten till appen (version $1)."
+  },
+  "missing": {
+    "message": "Appen hittades inte. Installera Pirate Download Manager först."
+  },
+  "noAnswer": {
+    "message": "Appen svarade inte: $1."
+  },
+  "unknownError": {
+    "message": "okänt fel"
+  },
+  "timeout": {
+    "message": "Inget svar från appen"
+  },
+  "menu": {
+    "message": "Ladda ned med Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Inte skickat: $1"
+  }
+}

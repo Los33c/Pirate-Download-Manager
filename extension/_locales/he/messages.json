@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "מעביר הורדות מהדפדפן אל Pirate Download Manager."
+  },
+  "checking": {
+    "message": "בודק את היישום…"
+  },
+  "capture": {
+    "message": "לכוד הורדות"
+  },
+  "open": {
+    "message": "פתח יישום"
+  },
+  "options": {
+    "message": "אפשרויות"
+  },
+  "connected": {
+    "message": "מחובר ליישום (גרסה $1)."
+  },
+  "missing": {
+    "message": "היישום לא נמצא. התקן תחילה את Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "היישום לא הגיב: $1."
+  },
+  "unknownError": {
+    "message": "שגיאה לא ידועה"
+  },
+  "timeout": {
+    "message": "אין תגובה מהיישום"
+  },
+  "menu": {
+    "message": "הורד באמצעות Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "לא נשלח: $1"
+  }
+}

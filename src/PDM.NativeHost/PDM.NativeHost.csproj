@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Same framework set as the app, so both can share one published folder. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>PirateDM.Host</AssemblyName>
+    <RootNamespace>PDM.NativeHost</RootNamespace>
+    <AssemblyTitle>Pirate Download Manager browser connector</AssemblyTitle>
+    <ApplicationIcon>../PDM.App/app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../PDM.Core/PDM.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,14 @@
+{
+  "description": { "message": "Hands downloads from the browser to Pirate Download Manager." },
+  "checking": { "message": "Checking the app…" },
+  "capture": { "message": "Capture downloads" },
+  "open": { "message": "Open app" },
+  "options": { "message": "Options" },
+  "connected": { "message": "Connected to the app (version $1)." },
+  "missing": { "message": "The app was not found. Install Pirate Download Manager first." },
+  "noAnswer": { "message": "The app did not answer: $1." },
+  "unknownError": { "message": "unknown error" },
+  "timeout": { "message": "No answer from the app" },
+  "menu": { "message": "Download with Pirate Download Manager" },
+  "notSent": { "message": "Not sent: $1" }
+}

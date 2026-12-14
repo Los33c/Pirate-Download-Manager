@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Átadja a böngészőből származó letöltéseket a Pirate Download Manager programnak."
+  },
+  "checking": {
+    "message": "Az alkalmazás ellenőrzése…"
+  },
+  "capture": {
+    "message": "Letöltések elfogása"
+  },
+  "open": {
+    "message": "Alkalmazás megnyitása"
+  },
+  "options": {
+    "message": "Beállítások"
+  },
+  "connected": {
+    "message": "Kapcsolódva az alkalmazáshoz ($1 verzió)."
+  },
+  "missing": {
+    "message": "Az alkalmazás nem található. Először telepítse a Pirate Download Manager programot."
+  },
+  "noAnswer": {
+    "message": "Az alkalmazás nem válaszolt: $1."
+  },
+  "unknownError": {
+    "message": "ismeretlen hiba"
+  },
+  "timeout": {
+    "message": "Az alkalmazás nem válaszolt"
+  },
+  "menu": {
+    "message": "Letöltés a Pirate Download Manager programmal"
+  },
+  "notSent": {
+    "message": "Nem elküldve: $1"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "يمرر التنزيلات من المتصفح إلى Pirate Download Manager."
+  },
+  "checking": {
+    "message": "جارٍ فحص التطبيق…"
+  },
+  "capture": {
+    "message": "التقاط التنزيلات"
+  },
+  "open": {
+    "message": "فتح التطبيق"
+  },
+  "options": {
+    "message": "خيارات"
+  },
+  "connected": {
+    "message": "متصل بالتطبيق (الإصدار $1)."
+  },
+  "missing": {
+    "message": "لم يتم العثور على التطبيق. ثبّت Pirate Download Manager أولًا."
+  },
+  "noAnswer": {
+    "message": "لم يستجب التطبيق: $1."
+  },
+  "unknownError": {
+    "message": "خطأ غير معروف"
+  },
+  "timeout": {
+    "message": "لا استجابة من التطبيق"
+  },
+  "menu": {
+    "message": "التنزيل باستخدام Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "لم يتم الإرسال: $1"
+  }
+}

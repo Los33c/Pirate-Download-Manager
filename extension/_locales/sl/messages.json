@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Predaja prenose iz brskalnika programu Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Preverjanje aplikacije …"
+  },
+  "capture": {
+    "message": "Prestrezi prenose"
+  },
+  "open": {
+    "message": "Odpri aplikacijo"
+  },
+  "options": {
+    "message": "Možnosti"
+  },
+  "connected": {
+    "message": "Povezano z aplikacijo (različica $1)."
+  },
+  "missing": {
+    "message": "Aplikacija ni bila najdena. Najprej namestite Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "Aplikacija ni odgovorila: $1."
+  },
+  "unknownError": {
+    "message": "neznana napaka"
+  },
+  "timeout": {
+    "message": "Ni odgovora aplikacije"
+  },
+  "menu": {
+    "message": "Prenesi s programom Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Ni poslano: $1"
+  }
+}

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/PDM.App/PDM.App.csproj" />
+  <Project Path="src/PDM.Core/PDM.Core.csproj" />
+  <Project Path="src/PDM.NativeHost/PDM.NativeHost.csproj" />
+  <Project Path="tests/PDM.Tests/PDM.Tests.csproj" />
+</Solution>

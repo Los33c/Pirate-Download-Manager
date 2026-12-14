@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "ブラウザーのダウンロードを Pirate Download Manager に渡します。"
+  },
+  "checking": {
+    "message": "アプリを確認中..."
+  },
+  "capture": {
+    "message": "ダウンロードを取り込む"
+  },
+  "open": {
+    "message": "アプリを開く"
+  },
+  "options": {
+    "message": "オプション"
+  },
+  "connected": {
+    "message": "アプリに接続しました (バージョン $1)。"
+  },
+  "missing": {
+    "message": "アプリが見つかりません。先に Pirate Download Manager をインストールしてください。"
+  },
+  "noAnswer": {
+    "message": "アプリが応答しませんでした: $1。"
+  },
+  "unknownError": {
+    "message": "不明なエラー"
+  },
+  "timeout": {
+    "message": "アプリから応答がありません"
+  },
+  "menu": {
+    "message": "Pirate Download Manager でダウンロード"
+  },
+  "notSent": {
+    "message": "送信されませんでした: $1"
+  }
+}

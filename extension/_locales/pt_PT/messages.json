@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Envia as transferências do navegador para o Pirate Download Manager."
+  },
+  "checking": {
+    "message": "A verificar a aplicação…"
+  },
+  "capture": {
+    "message": "Capturar transferências"
+  },
+  "open": {
+    "message": "Abrir aplicação"
+  },
+  "options": {
+    "message": "Opções"
+  },
+  "connected": {
+    "message": "Ligado à aplicação (versão $1)."
+  },
+  "missing": {
+    "message": "A aplicação não foi encontrada. Instale primeiro o Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "A aplicação não respondeu: $1."
+  },
+  "unknownError": {
+    "message": "erro desconhecido"
+  },
+  "timeout": {
+    "message": "Sem resposta da aplicação"
+  },
+  "menu": {
+    "message": "Transferir com o Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Não enviado: $1"
+  }
+}

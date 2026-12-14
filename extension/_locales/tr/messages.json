@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Tarayıcıdaki indirmeleri Pirate Download Manager'a devreder."
+  },
+  "checking": {
+    "message": "Uygulama denetleniyor…"
+  },
+  "capture": {
+    "message": "İndirmeleri yakala"
+  },
+  "open": {
+    "message": "Uygulamayı aç"
+  },
+  "options": {
+    "message": "Seçenekler"
+  },
+  "connected": {
+    "message": "Uygulamaya bağlanıldı (sürüm $1)."
+  },
+  "missing": {
+    "message": "Uygulama bulunamadı. Önce Pirate Download Manager'ı yükleyin."
+  },
+  "noAnswer": {
+    "message": "Uygulama yanıt vermedi: $1."
+  },
+  "unknownError": {
+    "message": "bilinmeyen hata"
+  },
+  "timeout": {
+    "message": "Uygulamadan yanıt yok"
+  },
+  "menu": {
+    "message": "Pirate Download Manager ile indir"
+  },
+  "notSent": {
+    "message": "Gönderilmedi: $1"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Nodod lejupielādes no pārlūka programmai Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Pārbauda lietotni…"
+  },
+  "capture": {
+    "message": "Pārtvert lejupielādes"
+  },
+  "open": {
+    "message": "Atvērt lietotni"
+  },
+  "options": {
+    "message": "Opcijas"
+  },
+  "connected": {
+    "message": "Savienots ar lietotni (versija $1)."
+  },
+  "missing": {
+    "message": "Lietotne netika atrasta. Vispirms instalējiet Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "Lietotne neatbildēja: $1."
+  },
+  "unknownError": {
+    "message": "nezināma kļūda"
+  },
+  "timeout": {
+    "message": "Lietotne neatbildēja"
+  },
+  "menu": {
+    "message": "Lejupielādēt ar Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Nav nosūtīts: $1"
+  }
+}

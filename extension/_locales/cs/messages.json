@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "Předává stahování z prohlížeče do Pirate Download Manager."
+  },
+  "checking": {
+    "message": "Kontrola aplikace…"
+  },
+  "capture": {
+    "message": "Zachytávat stahování"
+  },
+  "open": {
+    "message": "Otevřít aplikaci"
+  },
+  "options": {
+    "message": "Možnosti"
+  },
+  "connected": {
+    "message": "Připojeno k aplikaci (verze $1)."
+  },
+  "missing": {
+    "message": "Aplikace nebyla nalezena. Nejprve nainstalujte Pirate Download Manager."
+  },
+  "noAnswer": {
+    "message": "Aplikace neodpověděla: $1."
+  },
+  "unknownError": {
+    "message": "neznámá chyba"
+  },
+  "timeout": {
+    "message": "Aplikace neodpověděla"
+  },
+  "menu": {
+    "message": "Stáhnout pomocí Pirate Download Manager"
+  },
+  "notSent": {
+    "message": "Neodesláno: $1"
+  }
+}

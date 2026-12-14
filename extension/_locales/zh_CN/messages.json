@@ -1,0 +1,38 @@
+{
+  "description": {
+    "message": "将浏览器中的下载交给 Pirate Download Manager。"
+  },
+  "checking": {
+    "message": "正在检查应用..."
+  },
+  "capture": {
+    "message": "捕获下载"
+  },
+  "open": {
+    "message": "打开应用"
+  },
+  "options": {
+    "message": "选项"
+  },
+  "connected": {
+    "message": "已连接到应用（版本 $1）。"
+  },
+  "missing": {
+    "message": "未找到应用。请先安装 Pirate Download Manager。"
+  },
+  "noAnswer": {
+    "message": "应用未响应：$1。"
+  },
+  "unknownError": {
+    "message": "未知错误"
+  },
+  "timeout": {
+    "message": "应用无响应"
+  },
+  "menu": {
+    "message": "使用 Pirate Download Manager 下载"
+  },
+  "notSent": {
+    "message": "未发送：$1"
+  }
+}
