@@ -5,7 +5,7 @@ namespace PDM.Tests;
 /// <summary>Local file server with switches for the ways real servers misbehave.</summary>
 public sealed class TestServer : IDisposable
 {
-    private readonly HttpListener _listener = new();
+    private readonly HttpListener _listener;
     private int _active, _requests;
 
     public byte[] Data;
@@ -22,6 +22,7 @@ public sealed class TestServer : IDisposable
     public string? Disposition;
     public string ContentType = "application/octet-stream";
     public string? RedirectTo;
+    public bool Challenge;                   // answer like a site that only lets browsers in
     public int PeakConnections;
     public int Requests => _requests;
     public long BytesSent;
@@ -31,18 +32,7 @@ public sealed class TestServer : IDisposable
     {
         Data = new byte[size];
         new Random(seed).NextBytes(Data);
-        for (var port = Random.Shared.Next(20000, 50000); ; port++)
-        {
-            try
-            {
-                _listener.Prefixes.Clear();
-                _listener.Prefixes.Add($"http://localhost:{port}/");
-                _listener.Start();
-                BaseUrl = $"http://localhost:{port}/";
-                break;
-            }
-            catch (HttpListenerException) { }
-        }
+        (_listener, BaseUrl) = Listen();
         _ = Task.Run(async () =>
         {
             while (_listener.IsListening)
@@ -54,6 +44,23 @@ public sealed class TestServer : IDisposable
         });
     }
 
+    /// <summary>Listens on a free port. A listener whose port is taken can't be used again, so every try needs a new one.</summary>
+    public static (HttpListener Listener, string BaseUrl) Listen()
+    {
+        for (var port = Random.Shared.Next(20000, 49000); ; port++)
+        {
+            var url = $"http://localhost:{port}/";
+            var listener = new HttpListener();
+            listener.Prefixes.Add(url);
+            try
+            {
+                listener.Start();
+                return (listener, url);
+            }
+            catch (HttpListenerException) { listener.Close(); }
+        }
+    }
+
     private async Task Handle(HttpListenerContext c)
     {
         var number = Interlocked.Increment(ref _requests);
@@ -62,6 +69,7 @@ public sealed class TestServer : IDisposable
         var range = c.Request.Headers["Range"];
         lock (Log) Log.Add((c.Request.Url!.AbsolutePath, c.Request.Headers["Cookie"], c.Request.Headers["Referer"], range));
         if (RedirectTo is not null) { res.StatusCode = 302; res.RedirectLocation = RedirectTo; res.Close(); return; }
+        if (Challenge) { res.StatusCode = 403; res.AddHeader("cf-mitigated", "challenge"); res.Close(); return; }
         var active = Interlocked.Increment(ref _active);
         try
         {

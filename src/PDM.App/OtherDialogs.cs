@@ -99,7 +99,7 @@ internal sealed class PropertiesForm : DialogBase
 
 internal sealed class OptionsForm : DialogBase
 {
-    public const int ConnectionTab = 4, ProxyTab = 5;
+    public const int ConnectionTab = 4, ProxyTab = 5, HostsTab = 6, DdlTab = 7;
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string RunName = "PirateDownloadManager";
 
@@ -198,8 +198,62 @@ internal sealed class OptionsForm : DialogBase
         needsLogin.CheckedChanged += (_, _) => EnableProxy();
         EnableProxy();
 
+        var hostsPage = Page(L.T("File hosts"), L.T("Links to file hosts"));
+        var hostLinks = AddCheck(L.T("Find the file behind links to these sites"), s.HostLinksEnabled, 14, 44, 380, hostsPage);
+        AddLabel(L.T("Each host file in this folder says how to find the download on one site. Untick a host to switch it off."), 14, 68, 382, hostsPage, ContentAlignment.TopLeft, 32);
+        var folderBox = AddInput(Hosts.Folder, 14, 102, 382, hostsPage);
+        folderBox.ReadOnly = true;
+        var hostList = Place(new CheckedListBox { BackColor = Theme.Input, ForeColor = Theme.Text, BorderStyle = BorderStyle.FixedSingle, CheckOnClick = true, IntegralHeight = false },
+            14, 130, 382, 196, hostsPage);
+        var disabled = new HashSet<string>(s.DisabledHosts, StringComparer.OrdinalIgnoreCase);
+        HostFile[] hostFiles = [];
+        var besideBox = false; // only the box itself switches a host; a click on its name just selects it
+        hostList.MouseDown += (_, e) => besideBox = (hostList.RightToLeft == RightToLeft.Yes ? hostList.ClientSize.Width - e.X : e.X) > LogicalToDeviceUnits(18);
+        hostList.MouseUp += (_, _) => besideBox = false;
+        hostList.ItemCheck += (_, e) =>
+        {
+            if (hostFiles[e.Index].Problem is not null) e.NewValue = CheckState.Unchecked;
+            else if (besideBox) e.NewValue = e.CurrentValue;
+        };
+        AddButton(L.T("Open folder"), 14, 334, 92, () => { Directory.CreateDirectory(Hosts.Folder); Program.ShellOpen(Hosts.Folder); }, hostsPage);
+        AddButton(L.T("New host file..."), 112, 334, 110, () => { using var w = new HostWizard(app.Settings); w.ShowDialog(this); ShowHosts(w.SavedId); }, hostsPage);
+        AddButton(L.T("Test..."), 228, 334, 80, () => { using var t = new HostTestForm(app.Settings); t.ShowDialog(this); }, hostsPage);
+        AddButton(L.T("Reload"), 314, 334, 82, () => ShowHosts(), hostsPage);
+        ShowHosts();
+
+        var ddlPage = Page(L.T("DDL sites"), L.T("Links to file hosts"));
+        AddLabel(L.T("When you add a link to a page on one of these sites, the app finds the links to known file hosts on it and lets you choose a host. Untick a site to switch it off."),
+            14, 40, 382, ddlPage, ContentAlignment.TopLeft, 48);
+        var newSite = AddInput("", 14, 94, 290, ddlPage);
+        var siteList = Place(new CheckedListBox { BackColor = Theme.Input, ForeColor = Theme.Text, BorderStyle = BorderStyle.FixedSingle, IntegralHeight = false },
+            14, 122, 382, 180, ddlPage);
+        var ddlSites = s.DdlSites.Select(d => new DdlSite { Site = d.Site, Enabled = d.Enabled, SendReferrer = d.SendReferrer }).ToList();
+        foreach (var d in ddlSites) siteList.Items.Add(d.Site, d.Enabled);
+        siteList.ItemCheck += (_, e) => ddlSites[e.Index].Enabled = e.NewValue == CheckState.Checked;
+        var sendReferrer = AddCheck(L.T("Send the page as the referrer when opening its links"), false, 14, 308, 382, ddlPage);
+        sendReferrer.CheckedChanged += (_, _) => { if (siteList.SelectedIndex is >= 0 and var i) ddlSites[i].SendReferrer = sendReferrer.Checked; };
+        Button? removeSite = null;
+        removeSite = AddButton(L.T("Remove"), 310, 334, 86, () =>
+        {
+            if (siteList.SelectedIndex is not (>= 0 and var i)) return;
+            ddlSites.RemoveAt(i);
+            siteList.Items.RemoveAt(i);
+            siteList.SelectedIndex = Math.Min(i, ddlSites.Count - 1);
+            ShowSite();
+        }, ddlPage);
+        AddButton(L.T("Add"), 310, 92, 86, () => AddSite(), ddlPage).TabIndex = newSite.TabIndex;
+        siteList.SelectedIndexChanged += (_, _) => ShowSite();
+        if (ddlSites.Count > 0) siteList.SelectedIndex = 0;
+        ShowSite();
+
         AcceptButton = AddButton(L.T("OK"), 246, 416, 84, () =>
         {
+            // Enter after typing a site adds it, and a forgotten one is not lost.
+            if (newSite.Text.Trim().Length > 0)
+            {
+                var typing = newSite.Focused;
+                if (!AddSite() || typing) return;
+            }
             folders[shown] = folder.Text.Trim();
             if (folders.Values.Append(temp.Text.Trim()).FirstOrDefault(d => !Path.IsPathFullyQualified(d)) is { } bad)
             {
@@ -235,12 +289,71 @@ internal sealed class OptionsForm : DialogBase
             s.QueueParallel = (int)parallel.Value;
             s.SpeedLimitEnabled = limit.Checked;
             s.SpeedLimitKBps = (int)speed.Value;
+            KeepHostChoices();
+            s.HostLinksEnabled = hostLinks.Checked;
+            s.DisabledHosts = [.. disabled.Order(StringComparer.OrdinalIgnoreCase)];
+            s.DdlSites = ddlSites;
             if (startup.Checked != StartupEnabled()) SetStartup(startup.Checked);
             DialogResult = DialogResult.OK;
         });
         CancelButton = AddButton(L.T("Cancel"), 338, 416, 84, () => DialogResult = DialogResult.Cancel);
         Done();
         tabs.SelectPage(tab);
+
+        bool AddSite()
+        {
+            if (Ddl.SiteFrom(newSite.Text) is not { } site)
+            {
+                tabs.SelectPage(DdlTab);
+                Warn(L.T("Enter a site, for example example.com."));
+                newSite.Focus();
+                return false;
+            }
+            var at = ddlSites.FindIndex(d => d.Site == site);
+            if (at < 0)
+            {
+                at = ddlSites.Count;
+                ddlSites.Add(new DdlSite { Site = site });
+                siteList.Items.Add(site, true);
+            }
+            siteList.SelectedIndex = at;
+            newSite.Clear();
+            return true;
+        }
+
+        void ShowSite()
+        {
+            var i = siteList.SelectedIndex;
+            sendReferrer.Enabled = removeSite!.Enabled = i >= 0;
+            sendReferrer.Checked = i >= 0 && ddlSites[i].SendReferrer;
+        }
+
+        // Remembers what was ticked, so reloading the list keeps it.
+        void KeepHostChoices()
+        {
+            for (var i = 0; i < hostFiles.Length; i++)
+            {
+                if (hostFiles[i].Problem is not null) continue;
+                if (hostList.GetItemChecked(i)) disabled.Remove(hostFiles[i].Id);
+                else disabled.Add(hostFiles[i].Id);
+            }
+        }
+
+        void ShowHosts(string? switchOn = null)
+        {
+            KeepHostChoices();
+            hostFiles = Hosts.Load();
+            if (switchOn is not null) disabled.Remove(switchOn);
+            disabled.RemoveWhere(id => !hostFiles.Any(f => f.Id.Equals(id, StringComparison.OrdinalIgnoreCase))); // a new file of that name starts switched on
+            hostList.BeginUpdate();
+            hostList.Items.Clear();
+            foreach (var f in hostFiles)
+            {
+                var text = f.Problem is null ? $"{f.Name}  ({string.Join(", ", f.Script!.Sites)})" : $"{f.Id}  -  {f.Problem}";
+                hostList.Items.Add(text, f.Problem is null && !disabled.Contains(f.Id));
+            }
+            hostList.EndUpdate();
+        }
 
         void EnableProxy()
         {
@@ -319,5 +432,92 @@ internal sealed class IntegrationForm : DialogBase
     {
         try { Process.Start(new ProcessStartInfo("chrome.exe") { UseShellExecute = true })?.Dispose(); }
         catch (System.ComponentModel.Win32Exception) { Warn(L.T("Google Chrome was not found on this computer.")); }
+    }
+}
+
+/// <summary>Runs the host files against an address and shows what they find, for people writing them.</summary>
+internal sealed class HostTestForm : DialogBase
+{
+    private readonly Settings _settings;
+    private readonly TextBox _address, _referrer, _result;
+    private readonly Button _run;
+
+    public HostTestForm(Settings settings) : base(L.T("Test host files"), 560, 304)
+    {
+        _settings = settings;
+        AddLabel(L.T("Address:"), 10, 13, 60);
+        _address = AddInput("", 72, 12, 380);
+        _run = AddButton(L.T("Find link"), 462, 11, 88, () => _ = RunAsync());
+        AddLabel(L.T("Referrer (optional): the page the link is on, if the link doesn't open properly without it"), 10, 38, 540);
+        _referrer = AddInput("", 10, 58, 540);
+        _result = AddInput("", 10, 88, 540, h: 172);
+        _result.ReadOnly = true;
+        _result.WordWrap = true;
+        AcceptButton = _run;
+        CancelButton = AddButton(L.T("Close"), 462, 270, 88, Close);
+        Done();
+        try { if (Clipboard.GetText().Trim() is { } c && Uri.TryCreate(c, UriKind.Absolute, out var u) && u.Scheme is "http" or "https") _address.Text = u.AbsoluteUri; }
+        catch (System.Runtime.InteropServices.ExternalException) { }
+    }
+
+    private async Task RunAsync()
+    {
+        if (!Uri.TryCreate(_address.Text.Trim(), UriKind.Absolute, out var uri) || uri.Scheme is not ("http" or "https"))
+        {
+            Warn(L.T("Enter an address that starts with http:// or https://."));
+            return;
+        }
+        var typed = _referrer.Text.Trim();
+        var from = Hosts.WebAddress(typed)?.AbsoluteUri;
+        if (from is null && typed.Length > 0)
+        {
+            Warn(L.T("Enter an address that starts with http:// or https://."));
+            return;
+        }
+        var agent = _settings.UserAgent;
+        // Every usable file, switched off or not, so a new one can be tried before it is used.
+        HostFile? FileFor(Uri u) => Hosts.Load().FirstOrDefault(f => f.Problem is null && Hosts.Matches(f.Script!, u));
+        var file = FileFor(uri);
+        if (file is null) // it may only lead to a file host
+        {
+            _run.Enabled = false;
+            _result.Text = L.T("Looking for the download link...");
+            var link = uri;
+            uri = await Task.Run(() => Ddl.FollowAsync(link, from, agent, CancellationToken.None));
+            if (IsDisposed) return;
+            _run.Enabled = true;
+            file = FileFor(uri);
+        }
+        if (file is null)
+        {
+            _result.Text = L.T("No host file matches this address.") + "\r\n" + uri.AbsoluteUri;
+            return;
+        }
+        _run.Enabled = false;
+        _result.Text = L.F("Host file: {0}", $"{file.Name} ({file.Id})") + "\r\n" + L.T("Looking for the download link...");
+        var lines = new List<string> { L.F("Host file: {0}", $"{file.Name} ({file.Id})"), "" };
+        try
+        {
+            using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(15));
+            ResolvedLink link;
+            try { link = await Task.Run(() => Hosts.ResolveAsync(file.Script!, new DownloadRequest { Url = uri.AbsoluteUri, Referrer = from }, agent, timeout.Token)); }
+            catch (HostException e) when (e.NeedsBrowser)
+            {
+                lines.Add(e.Message);
+                link = await HostBrowser.FindAsync(_settings, uri.AbsoluteUri, from, file.Script!, this);
+            }
+            lines.Add($"{L.T("Address")}: {link.Url}");
+            if (link.FileName is { } name) lines.Add($"{L.T("File Name")}: {name}");
+            if (link.Referrer is { } referrer) lines.Add($"Referer: {referrer}");
+            if (link.Cookies is { } cookies) lines.Add($"Cookie: {cookies}");
+        }
+        catch (OperationCanceledException e) when (e is not TaskCanceledException) { } // the browser window was closed
+        catch (Exception e) when (e is HostException or HttpRequestException or TaskCanceledException or IOException)
+        {
+            lines.Add(e is HostException ? e.Message : DownloadSession.Describe(e));
+        }
+        if (IsDisposed) return;
+        _result.Text = string.Join("\r\n", lines);
+        _run.Enabled = true;
     }
 }

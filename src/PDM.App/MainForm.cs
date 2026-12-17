@@ -171,7 +171,7 @@ internal sealed class MainForm : Form
         {
             DownloadStatus.Complete => L.T("Complete"),
             DownloadStatus.Error => L.T("Error"),
-            _ => i.TotalSize is > 0 ? $"{i.Percent:0.00}%" : i.Downloaded > 0 ? Format.Size(i.Downloaded) : s is not null ? L.T("Connecting") : "",
+            _ => i.TotalSize is > 0 ? $"{i.Percent:0.00}%" : i.Downloaded > 0 ? Format.Size(i.Downloaded) : s is not null || Manager.IsPreparing(i) ? L.T("Connecting") : "",
         });
         GridList.SetText(row, 4, speed > 0 && i.TotalSize is { } t ? Format.TimeLeft((t - i.Downloaded) / speed) : "");
         GridList.SetText(row, 5, Format.Speed(speed));
@@ -266,6 +266,7 @@ internal sealed class MainForm : Form
         var bar = new MenuStrip { Renderer = new PdmRenderer(), Padding = new Padding(2, 2, 0, 3), Font = Theme.Font, BackColor = Theme.MenuBar };
         Top(L.T("&Tasks"),
             Item(L.T("Add new download"), _app.AddUrl, null, Keys.Control | Keys.N),
+            Item(L.T("Add multiple links"), _app.AddLinks, null, Keys.Control | Keys.Shift | Keys.N),
             new ToolStripSeparator(),
             Item(L.T("Exit"), _app.Exit));
         Top(L.T("&File"),
@@ -341,6 +342,7 @@ internal sealed class MainForm : Form
         _toolbar.ImageScalingSize = new Size(size, size);
         _toolbar.Height = size + LogicalToDeviceUnits(27);
         Add(Glyph.Add, L.T("Add URL"), _app.AddUrl);
+        Add(Glyph.AddMany, L.T("Add multiple links"), _app.AddLinks);
         Add(Glyph.Resume, L.T("Resume"), ResumeSelected);
         Add(Glyph.Stop, L.T("Stop"), StopSelected);
         Add(Glyph.StopAll, L.T("Stop All"), StopAll);
@@ -428,7 +430,7 @@ internal sealed class MainForm : Form
     {
         var items = Selected.Where(IsStopped).ToArray();
         if (items.Length == 1) _app.Resume(items[0]);
-        else foreach (var i in items) Manager.Start(i);
+        else foreach (var i in items) _app.Resume(i, show: false);
     }
 
     private void StopSelected() { foreach (var i in Selected) Manager.Stop(i); }
@@ -472,7 +474,7 @@ internal sealed class MainForm : Form
     {
         var items = Selected;
         foreach (var i in items) await Manager.RedownloadAsync(i);
-        if (items.Length == 1) _app.ShowProgress(items[0]);
+        if (items.Length == 1 && Settings.ShowStartDialog) _app.ShowProgress(items[0]);
     }
 
     private void MoveSelected()

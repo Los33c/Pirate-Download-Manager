@@ -53,8 +53,11 @@ public sealed class Settings
     public string TempDir { get; set; } = AppPaths.DefaultTemp;
     public Dictionary<string, string> CategoryFolders { get; set; } = [];
     // Downloads
-    public bool ShowStartDialog { get; set; } = true;
-    public bool ShowCompleteDialog { get; set; } = true;
+    /// <summary>Open "Download File Info" and the progress window for new downloads. Otherwise they only show up in the list.</summary>
+    public bool ShowStartDialog { get; set; }
+    public bool ShowCompleteDialog { get; set; }
+    /// <summary>Set once the download windows, on by default up to 1.0.6, were turned off. Turning them on again after that lasts.</summary>
+    public bool QuietDownloads { get; set; }
     public bool StartWhileDialogOpen { get; set; } = true;
     public string UserAgent { get; set; } = DefaultUserAgent;
     // Connection
@@ -70,6 +73,16 @@ public sealed class Settings
     /// <summary>Login and password, encrypted for the current Windows user.</summary>
     public string? ProtectedProxyLogin { get; set; }
     public string ProxyBypass { get; set; } = "localhost 127.0.0.1";
+    // File hosts
+    /// <summary>Look for the file behind links to the sites in the host files.</summary>
+    public bool HostLinksEnabled { get; set; } = true;
+    /// <summary>File names of host files that are switched off.</summary>
+    public List<string> DisabledHosts { get; set; } = [];
+    /// <summary>File names of the host files that came with the app and were already offered, so a deleted one stays deleted.</summary>
+    public List<string> BundledHosts { get; set; } = [];
+    // DDL sites
+    /// <summary>Sites whose pages are searched for links to file hosts.</summary>
+    public List<DdlSite> DdlSites { get; set; } = [];
     // View
     /// <summary>Culture name such as "de", or empty to follow Windows.</summary>
     public string Language { get; set; } = "";
@@ -106,10 +119,14 @@ public sealed class Settings
 
     public static Settings Load() => (JsonFile.Load(AppPaths.SettingsFile, CoreJson.Default.Settings) ?? new()).Upgrade();
 
-    /// <summary>Moves an untouched old default list to the current one. A list the user edited is left alone.</summary>
+    /// <summary>
+    /// Moves an untouched old default list to the current one; a list the user edited is left alone.
+    /// Turns the download windows off, once.
+    /// </summary>
     public Settings Upgrade()
     {
         if (FileTypes == OldDefaultFileTypes) FileTypes = DefaultFileTypes;
+        if (!QuietDownloads) (QuietDownloads, ShowStartDialog, ShowCompleteDialog) = (true, false, false);
         return this;
     }
 

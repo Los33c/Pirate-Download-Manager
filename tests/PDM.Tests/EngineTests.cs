@@ -352,6 +352,37 @@ public class RuleTests
     }
 
     [Fact]
+    public void Download_windows_are_turned_off_once()
+    {
+        var s = new Settings { ShowStartDialog = true, ShowCompleteDialog = true }.Upgrade();
+        Assert.False(s.ShowStartDialog || s.ShowCompleteDialog);
+        s.ShowStartDialog = s.ShowCompleteDialog = true; // turned on in Options
+        s.Upgrade();
+        Assert.True(s.ShowStartDialog && s.ShowCompleteDialog);
+    }
+
+    [Fact]
+    public async Task A_browser_check_asks_for_a_host_file()
+    {
+        using var srv = new TestServer(1000) { Challenge = true };
+        var part = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + ".pdmpart");
+        var s = new DownloadSession(new() { Url = srv.BaseUrl + "f", FileName = "f", SaveDir = Path.GetTempPath(), PartPath = part }, 8, new SpeedLimiter());
+        s.Start();
+        var e = await Assert.ThrowsAsync<DownloadException>(() => s.Completion.WaitAsync(TimeSpan.FromSeconds(30)));
+        File.Delete(part);
+        Assert.Contains("host file", e.Message);
+        Assert.Equal(1, srv.Requests); // asking again would not help
+    }
+
+    [Fact]
+    public void Links_are_found_in_pasted_text()
+    {
+        Assert.Equal(["https://a.example/x.zip", "http://b.example/?q=1&r=2"],
+            Links.In("First: https://a.example/x.zip\r\n\r\nnothing here\n<a href=\"http://b.example/?q=1&r=2\">\tHTTPS://a.example/x.zip ftp://c.example/f"));
+        Assert.Empty(Links.In("no links, https:// either"));
+    }
+
+    [Fact]
     public void Proxy_password_is_encrypted_and_survives_saving()
     {
         var s = new Settings { ProxyMode = ProxyMode.Manual, ProxyType = ProxyType.Socks5, ProtectedProxyLogin = new RequestSecrets(null, "me", "hunter2").Protect() };

@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 
 namespace PDM.App;
 
-internal enum Glyph { Add, Resume, Stop, StopAll, Delete, DeleteDone, Options, QueueStart, QueueStop }
+internal enum Glyph { Add, AddMany, Resume, Stop, StopAll, Delete, DeleteDone, Options, QueueStart, QueueStop }
 
 /// <summary>All toolbar and tree pictures are drawn here as outlines on a 32 x 32 grid, so they stay sharp at any DPI.</summary>
 internal static class Icons
@@ -27,6 +27,13 @@ internal static class Icons
         {
             case Glyph.Add:
                 g.DrawPolygon(p, [P(12.5, 3), P(19.5, 3), P(19.5, 12.5), P(29, 12.5), P(29, 19.5), P(19.5, 19.5), P(19.5, 29), P(12.5, 29), P(12.5, 19.5), P(3, 19.5), P(3, 12.5), P(12.5, 12.5)]);
+                break;
+            case Glyph.AddMany: // a list with a plus
+                g.DrawLine(p, 3, 6, 25, 6);
+                g.DrawLine(p, 3, 14, 25, 14);
+                g.DrawLine(p, 3, 22, 14, 22);
+                g.DrawLine(p, 23, 18.5f, 23, 29.5f);
+                g.DrawLine(p, 17.5f, 24, 28.5f, 24);
                 break;
             case Glyph.Resume:
                 g.DrawEllipse(p, 3, 3, 26, 26);

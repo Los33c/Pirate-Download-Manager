@@ -47,6 +47,40 @@ internal sealed class AddUrlForm : DialogBase
     }
 }
 
+/// <summary>Many links at once, for the queue.</summary>
+internal sealed class AddLinksForm : DialogBase
+{
+    private readonly TextBox _links;
+    private readonly CheckBox _start;
+    public string[] Addresses { get; private set; } = [];
+    public bool StartQueue => _start.Checked;
+
+    public AddLinksForm() : base(L.T("Add multiple links"), 560, 300)
+    {
+        AddLabel(L.T("One link per line:"), 10, 10, 540);
+        _links = AddInput("", 10, 32, 540, h: 220);
+        _links.AcceptsReturn = true;
+        _links.MaxLength = 0; // no limit
+        _links.ScrollBars = ScrollBars.Both;
+        _links.WordWrap = false;
+        _start = AddCheck(L.T("Start queue"), true, 10, 266, 330);
+        AcceptButton = AddButton(L.T("OK"), 370, 264, 86, Accept);
+        CancelButton = AddButton(L.T("Cancel"), 464, 264, 86, () => DialogResult = DialogResult.Cancel);
+        Done();
+        // Offer the links the user just copied.
+        try { _links.Text = string.Join(Environment.NewLine, Links.In(Clipboard.GetText())); }
+        catch (System.Runtime.InteropServices.ExternalException) { }
+        _links.Select(_links.TextLength, 0);
+    }
+
+    private void Accept()
+    {
+        Addresses = Links.In(_links.Text);
+        if (Addresses.Length == 0) Warn(L.T("Enter an address that starts with http:// or https://."));
+        else DialogResult = DialogResult.OK;
+    }
+}
+
 /// <summary>"Download File Info": shown for every new download while the data already starts coming in.</summary>
 internal sealed class FileInfoForm : DialogBase
 {

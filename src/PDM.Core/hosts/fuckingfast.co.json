@@ -1,0 +1,13 @@
+{
+  "name": "fuckingfast.co",
+  "site": "fuckingfast.co",
+  "steps": [
+    {
+      "click": "DOWNLOAD"
+    },
+    {
+      "click": "DOWNLOAD"
+    }
+  ],
+  "browser": true
+}

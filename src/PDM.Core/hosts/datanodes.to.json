@@ -1,0 +1,13 @@
+{
+  "name": "datanodes.to",
+  "site": "datanodes.to",
+  "steps": [
+    {
+      "click": "Continue"
+    },
+    {
+      "click": "Free download 5 second wait, standard speed"
+    }
+  ],
+  "browser": true
+}

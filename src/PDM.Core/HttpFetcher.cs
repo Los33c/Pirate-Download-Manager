@@ -18,6 +18,9 @@ public static class HttpFetcher
     /// <summary>True when the options name a proxy, so a failed connection may be the proxy's fault.</summary>
     public static bool ProxyActive => Proxy.Active;
 
+    /// <summary>Proxy for other requests, such as the pages host files read. Null means the Windows settings.</summary>
+    public static IWebProxy? PageProxy => _system ? null : Proxy;
+
     public static void ApplyProxy(Settings s)
     {
         Proxy.Use(s);

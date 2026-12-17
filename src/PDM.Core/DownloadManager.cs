@@ -9,6 +9,7 @@ public sealed class DownloadManager : IDisposable
     private readonly Lock _saveLock = new();
     private readonly List<DownloadItem> _items;
     private readonly Dictionary<Guid, DownloadSession> _sessions = [];
+    private readonly HashSet<Guid> _preparing = [];
     private readonly Timer _timer;
     private volatile bool _dirty;
     private int _tick;
@@ -17,6 +18,8 @@ public sealed class DownloadManager : IDisposable
     public SpeedLimiter GlobalLimiter { get; } = new();
     public bool QueueRunning { get; private set; }
     public event Action<DownloadItem, ChangeKind>? Changed;
+    /// <summary>Turns a queued <see cref="DownloadItem.NeedsLink"/> entry into the file when its turn comes, since such links expire. Gives what went wrong, or null.</summary>
+    public Func<DownloadItem, Task<string?>>? FindLink { get; set; }
 
     public DownloadManager(Settings settings)
     {
@@ -44,6 +47,8 @@ public sealed class DownloadManager : IDisposable
 
     public DownloadItem[] Items { get { lock (_lock) return [.. _items]; } }
     public DownloadSession? SessionOf(DownloadItem item) { lock (_lock) return _sessions.GetValueOrDefault(item.Id); }
+    /// <summary>The queue is looking for the file behind this entry's link.</summary>
+    public bool IsPreparing(DownloadItem item) { lock (_lock) return _preparing.Contains(item.Id); }
     public int ActiveCount { get { lock (_lock) return _sessions.Count; } }
 
     public void ApplySettings()
@@ -72,7 +77,7 @@ public sealed class DownloadManager : IDisposable
         return item;
     }
 
-    public DownloadItem? FindUnfinished(string url) => Items.FirstOrDefault(i => i.Url == url && i.Status != DownloadStatus.Complete);
+    public DownloadItem? FindUnfinished(string url) => Items.FirstOrDefault(i => (i.Url == url || i.SourceUrl == url) && i.Status != DownloadStatus.Complete);
 
     public void Add(DownloadItem item)
     {
@@ -226,18 +231,60 @@ public sealed class DownloadManager : IDisposable
         while (true)
         {
             DownloadItem? next;
+            bool prepare;
             lock (_lock)
             {
-                if (_items.Count(i => i.InQueue && _sessions.ContainsKey(i.Id)) >= Math.Max(1, Settings.QueueParallel)) return;
-                next = _items.FirstOrDefault(i => i.InQueue && i.Status is not DownloadStatus.Complete && !_sessions.ContainsKey(i.Id));
+                if (_items.Count(i => i.InQueue && (_sessions.ContainsKey(i.Id) || _preparing.Contains(i.Id))) >= Math.Max(1, Settings.QueueParallel)) return;
+                next = _items.FirstOrDefault(i => i.InQueue && i.Status is not DownloadStatus.Complete && !_sessions.ContainsKey(i.Id) && !_preparing.Contains(i.Id));
                 if (next is null)
                 {
                     if (!_items.Any(i => i.InQueue)) QueueRunning = false;
                     return;
                 }
+                prepare = FindLink is not null && IsHostLink(next);
+                if (prepare) _preparing.Add(next.Id);
             }
-            Start(next);
+            if (prepare) _ = PrepareAsync(next);
+            else Start(next);
         }
+    }
+
+    /// <summary>
+    /// Whether a host file has to find the file first. An entry without any data may have been added before its host file
+    /// was there or switched on, so that is looked at again.
+    /// </summary>
+    public bool IsHostLink(DownloadItem item)
+    {
+        if (item.SourceUrl is null && item.Downloaded == 0 && item.Status != DownloadStatus.Complete && Hosts.Find(item.Url, Settings) is not null)
+            item.SetHostLink();
+        return item.NeedsLink;
+    }
+
+    private async Task PrepareAsync(DownloadItem item)
+    {
+        Raise(item, ChangeKind.Updated);
+        string? problem;
+        try { problem = await FindLink!(item).ConfigureAwait(false); }
+        catch (Exception e) { problem = e.Message; }
+        bool start;
+        lock (_lock)
+        {
+            _preparing.Remove(item.Id);
+            start = problem is null && QueueRunning && item.InQueue && _items.Contains(item); // it may have been stopped or removed meanwhile
+        }
+        if (problem is not null) Fail(item, problem);
+        else if (start) Start(item);
+        else Raise(item, ChangeKind.Updated);
+        PumpQueue();
+    }
+
+    /// <summary>Marks an entry that could not even start.</summary>
+    public void Fail(DownloadItem item, string problem)
+    {
+        item.Status = DownloadStatus.Error;
+        item.Error = problem;
+        item.InQueue = false; // a broken entry must not block the rest of the queue
+        Raise(item, ChangeKind.Failed);
     }
 
     // ---------------------------------------------------------------- saving

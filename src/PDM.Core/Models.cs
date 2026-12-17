@@ -27,6 +27,10 @@ public sealed class DownloadItem
 {
     public Guid Id { get; set; } = Guid.NewGuid();
     public string Url { get; set; } = "";
+    /// <summary>The page link a host file turned into <see cref="Url"/>, so the link can be found again when it expires.</summary>
+    public string? SourceUrl { get; set; }
+    /// <summary>The referrer <see cref="SourceUrl"/> has to be opened with, while <see cref="Referrer"/> is the one for the file.</summary>
+    public string? SourceReferrer { get; set; }
     public string FileName { get; set; } = "";
     public string SaveDir { get; set; } = "";
     public string Category { get; set; } = Categories.General;
@@ -54,6 +58,18 @@ public sealed class DownloadItem
     public bool NameLocked { get; set; }
     /// <summary>False while the "Download File Info" dialog is open: the data may finish, but the file is not put in place yet.</summary>
     [JsonIgnore] public bool Confirmed { get; set; } = true;
+
+    /// <summary>Still a link to a file host's page: the host file has to find the file first.</summary>
+    [JsonIgnore] public bool NeedsLink => SourceUrl is not null && SourceUrl == Url;
+
+    /// <summary>What to open the link to the file host's page with. Older entries only have the file's.</summary>
+    [JsonIgnore] public string? LinkReferrer => NeedsLink ? Referrer : SourceReferrer ?? Referrer;
+
+    public void SetHostLink()
+    {
+        SourceUrl = Url;
+        ExpectedMime = "application/octet-stream"; // the page itself is never the file
+    }
 
     [JsonIgnore] public string FullPath => Path.Combine(SaveDir, FileName);
     [JsonIgnore] public double Percent => TotalSize is > 0 ? Math.Min(100, Downloaded * 100.0 / TotalSize.Value) : 0;

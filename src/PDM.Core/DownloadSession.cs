@@ -375,6 +375,8 @@ public sealed class DownloadSession
                 if (range?.Length == 0) { TakeMetadata(res, 0, false); lock (_lock) _segments.Clear(); return; }
                 throw new HttpRequestException("Range not satisfiable", null, res.StatusCode);
             }
+            else if (first && Item.SourceUrl is null && res.Headers.Contains("cf-mitigated"))
+                throw new DownloadException(L.T("This site only lets browsers in. Add a host file for it in Options > File hosts, or switch its host file on."));
             else throw new HttpRequestException($"{(int)res.StatusCode} {res.ReasonPhrase}", null, res.StatusCode);
 
             if (first)

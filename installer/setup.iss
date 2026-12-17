@@ -37,6 +37,7 @@ Name: desktopicon; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm
 [InstallDelete]
 ; Files from an older version must not mix with the new runtime.
 Type: filesandordirs; Name: "{app}\extension"
+Type: filesandordirs; Name: "{app}\hosts"
 Type: files; Name: "{app}\*.dll"
 
 [Files]

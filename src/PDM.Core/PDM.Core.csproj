@@ -8,5 +8,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="lang/*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="hosts/*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

@@ -25,6 +25,7 @@ internal static class Program
 
         ApplicationConfiguration.Initialize();
         var settings = Settings.Load();
+        if (Hosts.AddBundled(settings, Hosts.BundledFolder, Hosts.Folder)) settings.Save();
         L.Use(settings.Language);
         // Before the color mode: setting that can create a window, and after that this call throws.
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);

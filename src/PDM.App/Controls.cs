@@ -35,7 +35,8 @@ internal class DialogBase : Form
     /// <summary>Call at the end of the constructor so everything is scaled once.</summary>
     protected void Done()
     {
-        if (L.Code != "en") Stretch();
+        // English is laid out to fit, except a tab strip that gained a tab, which widens the dialog as other languages do.
+        if (L.Code != "en" || Descendants(this).OfType<TabPanel>().Any(t => !Fits(t, 1, ScreenUnit))) Stretch();
         if (L.IsRightToLeft) Mirror(this, ClientSize.Width);
         ResumeLayout(false);
         PerformLayout();
@@ -58,11 +59,13 @@ internal class DialogBase : Form
     /// <summary>Texts a control shows later, so there is room for them too.</summary>
     protected void AlsoFits(Control c, params string[] texts) => _alternatives[c] = texts;
 
+    /// <summary>Texts are measured in screen pixels, the design is in 96 DPI.</summary>
+    private static float ScreenUnit { get { using var screen = Graphics.FromHwnd(0); return screen.DpiX / 96; } }
+
     /// <summary>The design is laid out for English. Most languages need more room, so the whole dialog grows sideways until the texts fit.</summary>
     private void Stretch()
     {
-        using var screen = Graphics.FromHwnd(0);
-        var unit = screen.DpiX / 96; // texts are measured in screen pixels, the design is in 96 DPI
+        var unit = ScreenUnit;
         var all = Descendants(this).ToArray();
         var factor = 1.0;
         while (factor < MaxStretch && !all.All(c => Fits(c, factor, unit))) factor += 0.04;
